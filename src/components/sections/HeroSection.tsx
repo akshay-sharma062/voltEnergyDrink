@@ -41,7 +41,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#080A0B] px-6 pb-10 pt-28 sm:px-10 md:pt-32"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#080A0B] px-5 pb-6 pt-22 sm:px-10 sm:pb-10 sm:pt-28 md:pt-32"
     >
       {/* Atmospheric Radial Glow & Subtle Smoke Haze */}
       <div
@@ -82,27 +82,27 @@ export function HeroSection() {
       </div>
 
       {/* Main Split Foreground Content (z-30) */}
-      <div className="relative z-30 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-end gap-8 py-10 md:grid-cols-12">
+      <div className="relative z-30 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-end gap-4 py-4 sm:gap-8 sm:py-10 md:grid-cols-12">
         <div className="md:col-span-5">
           <p
-            className="hero-stagger mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em]"
+            className="hero-stagger mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.25em] sm:mb-3 sm:text-xs sm:tracking-[0.28em]"
             style={{ color: flavour.accentHex }}
           >
             {flavour.name} — {flavour.flavour}
           </p>
-          <h1 className="hero-stagger font-display text-5xl font-black uppercase leading-[0.92] tracking-tighter text-[#F3F2ED] sm:text-6xl lg:text-7xl">
+          <h1 className="hero-stagger font-display text-4xl font-black uppercase leading-[0.92] tracking-tighter text-[#F3F2ED] sm:text-6xl lg:text-7xl">
             ENERGY HAS A NEW FORM.
           </h1>
         </div>
 
-        <div className="h-56 w-full md:col-span-2 md:h-auto" />
+        <div className="h-44 w-full sm:h-56 md:col-span-2 md:h-auto" />
 
-        <div className="flex flex-col items-start gap-6 md:col-span-5 md:items-end md:text-right">
-          <p className="hero-stagger max-w-sm text-base font-medium leading-relaxed text-[#F3F2ED]/75 sm:text-lg">
+        <div className="flex flex-col items-start gap-5 sm:gap-6 md:col-span-5 md:items-end md:text-right">
+          <p className="hero-stagger max-w-sm text-sm font-medium leading-relaxed text-[#F3F2ED]/75 sm:text-lg">
             Meet the next generation of flavour. Engineered for high-contrast velocity and ice-cold precision.
           </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-4 md:justify-end">
+          <div className="hero-stagger flex flex-wrap items-center gap-3 sm:gap-4 md:justify-end">
             <MagneticButton
               variant="primary"
               accentHex={flavour.accentHex}

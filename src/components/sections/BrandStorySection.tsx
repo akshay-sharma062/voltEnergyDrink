@@ -69,7 +69,7 @@ export function BrandStorySection() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#121619] py-24 sm:py-32"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#121619] py-16 sm:py-32"
     >
       {/* Electric Environment Glow */}
       <div
@@ -102,8 +102,8 @@ export function BrandStorySection() {
       </div>
 
       {/* Left-Aligned Editorial Story Content (z-30, leaves right half clear for 3D can) */}
-      <div className="relative z-30 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 py-16 sm:px-10 md:grid-cols-12 md:gap-12">
-        <div className="h-60 w-full md:hidden" />
+      <div className="relative z-30 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-5 py-10 sm:px-10 sm:py-16 md:grid-cols-12 md:gap-12">
+        <div className="h-52 w-full md:hidden" />
         <div className="flex flex-col gap-8 md:col-span-6">
           <div className="story-reveal flex items-center gap-3">
             <span

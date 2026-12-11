@@ -14,7 +14,7 @@ export function FlavourSection() {
   return (
     <section
       id="flavours"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#080A0B] py-24 sm:py-32"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#080A0B] py-16 sm:py-32"
     >
       {/* Flavour-specific atmospheric backdrop */}
       <div
@@ -27,10 +27,10 @@ export function FlavourSection() {
 
       <div
         id="flavours-selector"
-        className="relative z-30 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 md:grid-cols-12"
+        className="relative z-30 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:gap-12 sm:px-10 md:grid-cols-12"
       >
         {/* Left Spacer for 3D Can (Top stage on mobile, left column on desktop) */}
-        <div className="h-60 w-full md:col-span-6 md:h-auto" />
+        <div className="h-52 w-full md:col-span-6 md:h-auto" />
 
         {/* Right Interactive Flavour Selector & Details */}
         <div className="flex flex-col gap-8 md:col-span-6">
@@ -86,7 +86,7 @@ export function FlavourSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="rounded-3xl border border-white/10 bg-[#121619]/80 p-7 backdrop-blur-xl sm:p-9"
+              className="rounded-3xl border border-white/10 bg-[#121619]/80 p-5 backdrop-blur-xl sm:p-9"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <span
@@ -101,7 +101,7 @@ export function FlavourSection() {
                 </span>
               </div>
 
-              <h2 className="mb-3 font-display text-4xl font-black uppercase leading-none tracking-tighter text-[#F3F2ED] sm:text-5xl">
+              <h2 className="mb-3 font-display text-3xl font-black uppercase leading-none tracking-tighter text-[#F3F2ED] sm:text-5xl">
                 {flavour.name}
               </h2>
 
@@ -126,7 +126,7 @@ export function FlavourSection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {flavour.ingredientsList.slice(0, 3).map((ing) => (
                     <span
                       key={ing}
@@ -143,7 +143,7 @@ export function FlavourSection() {
       </div>
 
       {/* Horizontal Scrolling Flavour Strip */}
-      <div id="flavours-strip" className="relative z-30 mt-20 px-6 sm:px-10">
+      <div id="flavours-strip" className="relative z-30 mt-14 px-5 sm:mt-20 sm:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">
@@ -151,7 +151,7 @@ export function FlavourSection() {
             </span>
           </div>
 
-          <div className="flex gap-5 overflow-x-auto pb-4 scrollbar-none">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scrollbar-none sm:gap-5">
             {FLAVOUR_LIST.map((item) => {
               const selected = item.id === activeFlavour;
               return (
@@ -159,7 +159,7 @@ export function FlavourSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveFlavour(item.id)}
-                  className={`group relative h-64 w-72 shrink-0 cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-500 sm:w-80 ${
+                  className={`group relative h-64 w-[78vw] max-w-[300px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-500 sm:w-80 sm:max-w-none ${
                     selected ? "scale-[1.01]" : "border-white/10 opacity-80 hover:opacity-100"
                   }`}
                   style={{

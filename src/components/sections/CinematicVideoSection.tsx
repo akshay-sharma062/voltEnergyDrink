@@ -89,7 +89,7 @@ export function CinematicVideoSection() {
   return (
     <section
       id="cinematic-video"
-      className="relative h-[78vh] min-h-[540px] w-full overflow-hidden bg-[#080A0B]"
+      className="relative h-[76dvh] min-h-[520px] w-full overflow-hidden bg-[#080A0B] sm:h-[78vh] sm:min-h-[540px]"
     >
       {/* Slow-motion Studio Liquid & Droplets Composition */}
       <div className="absolute inset-0 z-0">
@@ -122,19 +122,19 @@ export function CinematicVideoSection() {
       />
 
       {/* Cinematic Overlay UI */}
-      <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-between px-6 py-12 sm:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 backdrop-blur-md">
+      <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-between px-5 py-8 sm:px-10 sm:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 backdrop-blur-md sm:px-4">
             <Droplets className="h-3.5 w-3.5" style={{ color: flavour.accentHex }} />
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F3F2ED]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F3F2ED] sm:text-[11px] sm:tracking-[0.22em]">
               1000 FPS LIQUID &amp; ICE DYNAMICS
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setActiveReel("splash")}
-              className={`rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-all ${
+              className={`rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-all sm:px-4 sm:text-[11px] ${
                 activeReel === "splash"
                   ? "border-white bg-white text-[#080A0B]"
                   : "border-white/20 bg-black/40 text-white/75 hover:border-white/50"
@@ -144,7 +144,7 @@ export function CinematicVideoSection() {
             </button>
             <button
               onClick={() => setActiveReel("droplets")}
-              className={`rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-all ${
+              className={`rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-all sm:px-4 sm:text-[11px] ${
                 activeReel === "droplets"
                   ? "border-white bg-white text-[#080A0B]"
                   : "border-white/20 bg-black/40 text-white/75 hover:border-white/50"
@@ -169,7 +169,7 @@ export function CinematicVideoSection() {
           >
             COLD-PRESSED CARBONATION
           </p>
-          <h3 className="font-display text-4xl font-black uppercase leading-[0.94] tracking-tighter text-[#F3F2ED] sm:text-6xl">
+          <h3 className="font-display text-3xl font-black uppercase leading-[0.94] tracking-tighter text-[#F3F2ED] sm:text-6xl">
             ICE COLLIDES WITH ELECTRICITY.
           </h3>
         </div>

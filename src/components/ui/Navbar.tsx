@@ -137,7 +137,7 @@ export function Navbar() {
             animate={{ opacity: 1, clipPath: "circle(150% at 92% 6%)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at 92% 6%)" }}
             transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[80] flex flex-col justify-between bg-[#080A0B] px-8 py-10 text-[#F3F2ED]"
+            className="fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#080A0B] px-6 py-8 text-[#F3F2ED] sm:px-8 sm:py-10"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -153,7 +153,7 @@ export function Navbar() {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-5">
+            <nav className="my-6 flex flex-col gap-4 sm:gap-5">
               {NAV_LINKS.map((item, idx) => (
                 <motion.button
                   key={item.label}
@@ -161,17 +161,42 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.12 + idx * 0.06 }}
                   onClick={() => handleNavClick(item.href)}
-                  className="text-left font-display text-4xl font-black uppercase tracking-tight transition-colors hover:text-[#B5FF32]"
+                  className="text-left font-display text-3xl font-black uppercase tracking-tight transition-colors hover:text-[#B5FF32] sm:text-4xl"
                 >
-                  <span className="mr-4 font-mono text-sm text-white/40">0{idx + 1}</span>
+                  <span className="mr-3 font-mono text-xs text-white/40 sm:mr-4 sm:text-sm">0{idx + 1}</span>
                   {item.label}
                 </motion.button>
               ))}
             </nav>
 
-            <div className="flex items-center justify-between border-t border-white/10 pt-6 text-xs uppercase tracking-widest text-white/50">
-              <span>UNLEASH YOUR ENERGY</span>
-              <span style={{ color: accent }}>{FLAVOURS[activeFlavour].name}</span>
+            <div className="flex flex-col gap-4 border-t border-white/10 pt-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">
+                  SELECT FLAVOUR
+                </span>
+                <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5">
+                  {FLAVOUR_LIST.map((item) => {
+                    const selected = item.id === activeFlavour;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveFlavour(item.id)}
+                        aria-label={`Switch to ${item.name}`}
+                        className={`flex items-center justify-center rounded-md p-0.5 transition-all ${
+                          selected ? "scale-115 bg-white/15" : "opacity-55 hover:opacity-100"
+                        }`}
+                      >
+                        <VoltCanIcon flavour={item} size={14} active={selected} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-white/50">
+                <span>UNLEASH YOUR ENERGY</span>
+                <span style={{ color: accent }}>{FLAVOURS[activeFlavour].name}</span>
+              </div>
             </div>
           </motion.div>
         )}

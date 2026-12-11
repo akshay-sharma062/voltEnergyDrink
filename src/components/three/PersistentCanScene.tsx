@@ -52,21 +52,32 @@ function CanStage() {
     const pose = poseTargetRef.current;
     const t = state.clock.elapsedTime;
     const xFactor = isMobile ? 0 : isTablet ? 0.72 : 1;
-    const scaleFactor = isMobile ? 0.48 : isTablet ? 0.85 : 1;
+    const scaleFactor = isMobile ? 0.56 : isTablet ? 0.85 : 1;
 
-    // On mobile single-column layouts, dock the can into the top stage spacer for stacked sections
+    // On mobile single-column layouts, dock the can into each section's dedicated stage space
     let mobileY = pose.y;
     if (isMobile) {
-      if (pose.supportSpread > 0.2) {
-        mobileY = 0.04;
-      } else if (pose.ctaGlow > 0.2) {
-        mobileY = -0.02;
-      } else if (pose.y > 2.0) {
+      if (pose.y > 2.0) {
+        // Gallery retract
         mobileY = pose.y;
+      } else if (pose.supportSpread > 0.2) {
+        // Showcase 4-can formation centered between heading and pills
+        mobileY = 0.08;
+      } else if (pose.ctaGlow > 0.2) {
+        // Final CTA centered between heading and buttons
+        mobileY = -0.02;
+      } else if (pose.z < -0.3 && pose.scale < 0.75) {
+        // Cinematic video section: center between top controls and bottom headline
+        mobileY = 0.02;
+      } else if (pose.y > 0.4) {
+        // Flavour strip: tuck above the horizontal cards
+        mobileY = 0.72;
       } else if (Math.abs(pose.x) > 0.5 || pose.camZ < 5.3) {
-        mobileY = 0.58;
+        // Stacked sections (Story, Flavour selector, Ingredients): dock in top spacer
+        mobileY = 0.56;
       } else {
-        mobileY = 0.0;
+        // Hero: centered in middle spacer
+        mobileY = 0.04;
       }
     }
 
@@ -135,7 +146,7 @@ function CanStage() {
     }
 
     // Camera subtle push-in/out
-    const targetCamZ = pose.camZ + (isMobile ? 0.95 : 0);
+    const targetCamZ = pose.camZ + (isMobile ? 0.72 : 0);
     state.camera.position.z = THREE.MathUtils.damp(
       state.camera.position.z,
       targetCamZ,
@@ -150,9 +161,9 @@ function CanStage() {
       const children = supportGroupRef.current.children;
       const offsets = isMobile
         ? [
-            [-0.85, -0.2, -1.1],
-            [0.85, -0.22, -1.2],
-            [-0.65, 0.45, -1.4],
+            [-0.78, -0.18, -1.1],
+            [0.78, -0.2, -1.2],
+            [-0.58, 0.42, -1.4],
           ]
         : [
             [-1.85, -0.15, -1.1],
@@ -165,7 +176,7 @@ function CanStage() {
         child.position.set(ox * spread, oy + Math.sin(t * 1.2 + idx) * 0.04, oz);
         child.rotation.y = Math.sin(t * 0.5 + idx) * 0.25 + (idx - 1) * 0.28;
         child.rotation.z = (idx - 1) * -0.1;
-        const targetScale = spread * (isMobile ? 0.38 : 0.76);
+        const targetScale = spread * (isMobile ? 0.42 : 0.76);
         child.scale.setScalar(
           THREE.MathUtils.lerp(child.scale.x, targetScale, Math.min(1, delta * 8))
         );

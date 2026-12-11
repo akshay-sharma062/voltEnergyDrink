@@ -68,7 +68,7 @@ export function IngredientSpecSection() {
     <section
       id="ingredients"
       ref={sectionRef}
-      className="relative min-h-screen w-full overflow-hidden bg-[#121619] py-24 sm:py-32"
+      className="relative min-h-screen w-full overflow-hidden bg-[#121619] py-16 sm:py-32"
     >
       {/* Center Glow */}
       <div
@@ -79,7 +79,7 @@ export function IngredientSpecSection() {
         }}
       />
 
-      <div className="relative z-30 mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative z-30 mx-auto max-w-7xl px-5 sm:px-10">
         {/* Header */}
         <div className="mb-12 flex flex-col items-center text-center">
           <span
@@ -99,16 +99,16 @@ export function IngredientSpecSection() {
         {/* Orbiting Ingredients Stage around Centered 3D Can */}
         <div
           id="ingredients-orbit"
-          className="relative mx-auto mb-24 flex min-h-[460px] max-w-6xl flex-col justify-between gap-4 lg:block lg:h-[580px]"
+          className="relative mx-auto mb-16 flex min-h-[420px] max-w-6xl flex-col justify-between gap-4 sm:mb-24 lg:block lg:h-[580px]"
         >
-          <div className="h-64 w-full lg:hidden" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:contents">
+          <div className="h-52 w-full lg:hidden" />
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:contents">
             {ORBITING_INGREDIENTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className={`orbit-card flex items-start gap-3.5 rounded-2xl border border-white/10 bg-[#080A0B]/80 p-4 backdrop-blur-xl lg:absolute lg:w-60 ${item.pos}`}
+                  className={`orbit-card flex flex-col gap-2 rounded-2xl border border-white/10 bg-[#080A0B]/80 p-3 backdrop-blur-xl sm:flex-row sm:items-start sm:gap-3.5 sm:p-4 lg:absolute lg:w-60 ${item.pos}`}
                 >
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -141,10 +141,10 @@ export function IngredientSpecSection() {
         </div>
 
         {/* Product Specification Panel (Right-aligned on desktop so 3D Can sits cleanly on left) */}
-        <div className="h-56 w-full lg:hidden" />
+        <div className="h-44 w-full sm:h-52 lg:hidden" />
         <div
           id="ingredients-specs"
-          className="ml-auto w-full rounded-3xl border border-white/15 bg-[#080A0B]/85 p-6 backdrop-blur-2xl sm:p-10 lg:w-[58%]"
+          className="ml-auto w-full rounded-3xl border border-white/15 bg-[#080A0B]/85 p-5 backdrop-blur-2xl sm:p-10 lg:w-[58%]"
         >
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div>
@@ -154,7 +154,7 @@ export function IngredientSpecSection() {
                   UNVERIFIED SAMPLE PLACEHOLDER DATA
                 </span>
               </div>
-              <h3 className="mt-1 font-display text-2xl font-black uppercase tracking-tight text-[#F3F2ED]">
+              <h3 className="mt-1 font-display text-xl font-black uppercase tracking-tight text-[#F3F2ED] sm:text-2xl">
                 PRODUCT SPECIFICATION // {flavour.name}
               </h3>
             </div>

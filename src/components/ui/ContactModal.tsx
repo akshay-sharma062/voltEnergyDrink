@@ -36,7 +36,7 @@ export function ContactModal() {
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.94, y: 20, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-3xl border border-white/15 bg-[#121619] p-7 text-[#F3F2ED] sm:p-9"
+            className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/15 bg-[#121619] p-6 text-[#F3F2ED] sm:p-9"
           >
             <button
               onClick={() => setIsContactOpen(false)}

@@ -33,12 +33,12 @@ export function ShowcaseGallerySection() {
   return (
     <section
       id="showcase"
-      className="relative w-full overflow-hidden bg-[#080A0B] py-24 sm:py-32"
+      className="relative w-full overflow-hidden bg-[#080A0B] py-16 sm:py-32"
     >
       {/* Top 3D Multi-Can Formation Stage */}
       <div
         id="showcase-stage"
-        className="relative z-30 mx-auto mb-20 flex min-h-[75vh] max-w-7xl flex-col justify-between px-6 sm:px-10"
+        className="relative z-30 mx-auto mb-14 flex min-h-[70dvh] max-w-7xl flex-col justify-between px-5 sm:mb-20 sm:min-h-[75vh] sm:px-10"
       >
         <div className="max-w-xl">
           <div className="mb-3 flex items-center gap-3">
@@ -91,7 +91,7 @@ export function ShowcaseGallerySection() {
       </div>
 
       {/* Dark Studio Photography Gallery Grid */}
-      <div id="showcase-gallery" className="relative z-30 mx-auto max-w-7xl px-6 sm:px-10">
+      <div id="showcase-gallery" className="relative z-30 mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-12">
           <div>
             <span
@@ -136,7 +136,7 @@ export function ShowcaseGallerySection() {
               </div>
 
               {/* Expand Icon */}
-              <div className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+              <div className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white opacity-85 backdrop-blur-md transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100">
                 <Maximize2 className="h-4 w-4" />
               </div>
 

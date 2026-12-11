@@ -80,10 +80,10 @@ export function BrandStorySection() {
         }}
       />
 
-      {/* Horizontal Scrolling Marquee Text (z-10, behind 3D can) */}
+      {/* Horizontal Scrolling Marquee Text (z-[5], behind 3D can) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-10 overflow-hidden border-y border-white/10 py-4 select-none"
+        className="pointer-events-none relative z-[5] overflow-hidden border-y border-white/10 py-4 select-none"
       >
         <div
           ref={marqueeRef}

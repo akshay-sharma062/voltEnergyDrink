@@ -57,10 +57,10 @@ export function HeroSection() {
         style={{ backgroundColor: flavour.accentHex }}
       />
 
-      {/* Giant Background Typography Behind 3D Can (z-10) */}
+      {/* Giant Background Typography Behind 3D Can (z-[5]) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden select-none"
+        className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center overflow-hidden select-none"
       >
         <span className="font-display text-[28vw] font-black leading-none tracking-tighter text-white/[0.035] md:text-[22vw]">
           VOLT

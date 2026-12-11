@@ -321,7 +321,7 @@ export default function PersistentCanScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20"
+      className="pointer-events-none fixed inset-0 z-10"
     >
       <Canvas
         dpr={[1, 2]}

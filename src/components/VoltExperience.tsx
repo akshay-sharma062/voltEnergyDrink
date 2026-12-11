@@ -289,7 +289,7 @@ function VoltExperienceInner() {
       {/* Single Persistent 3D WebGL Canvas across the entire experience */}
       <DynamicCanCanvas />
 
-      <main className="relative z-10">
+      <main className="relative">
         <HeroSection />
         <BrandStorySection />
         <CinematicVideoSection />
